@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile | SocialMedia</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  
+  <nav class="navbar">
+    <div class="nav-logo">
+      <i class="fa-solid fa-bolt"></i>
+      <span>SocialMedia</span>
+    </div>
+    <div class="nav-right">
+      <span class="nav-username"><i class="fa-solid fa-user"></i> <span id="navUsername"></span></span>
+      <button class="btn-nav" onclick="window.location.href='index.html'">
+        <i class="fa-solid fa-house"></i> Feed
+      </button>
+      <button class="btn-nav btn-logout" onclick="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+    </div>
+  </nav>
+
+  <div class="feed-container">
+
+    
+    <div class="profile-card">
+      <div class="profile-top">
+        <div class="profile-avatar">
+          <i class="fa-solid fa-user"></i>
+        </div>
+        <div class="profile-info">
+          <h2 id="profileUsername">Loading...</h2>
+          <p id="profileEmail" class="profile-email"></p>
+          <p id="profileBio" class="profile-bio">No bio yet</p>
+          <div class="profile-stats">
+            <div class="stat">
+              <span id="followersCount">0</span>
+              <label>Followers</label>
+            </div>
+            <div class="stat">
+              <span id="followingCount">0</span>
+              <label>Following</label>
+            </div>
+            <div class="stat">
+              <span id="postsCount">0</span>
+              <label>Posts</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="edit-card">
+      <div class="edit-header" onclick="toggleEdit()">
+        <h3><i class="fa-solid fa-pen"></i> Edit Profile</h3>
+        <i class="fa-solid fa-chevron-down" id="editChevron"></i>
+      </div>
+      <div id="editForm" style="display:none">
+        <div class="input-group" style="margin-top:16px">
+          <i class="fa-solid fa-user"></i>
+          <input type="text" id="editUsername" placeholder="New username">
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-quote-left"></i>
+          <input type="text" id="editBio" placeholder="Bio likho...">
+        </div>
+        <button class="btn-primary" onclick="updateProfile()">
+          <i class="fa-solid fa-floppy-disk"></i> Save Changes
+        </button>
+      </div>
+    </div>
+
+    
+    <div class="section-title">
+      <i class="fa-solid fa-grid-2"></i> My Posts
+    </div>
+    <div id="myPostsContainer"></div>
+
+  </div>
+
+  <script src="profile.js"></script>
+</body>
+</html>

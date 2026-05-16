@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SocialMedia</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  
+  <div id="authSection">
+    <div class="auth-container">
+      <div class="auth-logo">
+        <i class="fa-solid fa-bolt"></i>
+        <h1>SocialMedia</h1>
+        <p>Connect with the world</p>
+      </div>
+
+      <div class="auth-box">
+        <!-- Login Form -->
+        <div id="loginForm">
+          <h2>Welcome Back</h2>
+          <p class="sub">Login to your account</p>
+          <div class="input-group">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" id="loginEmail" placeholder="Email">
+          </div>
+          <div class="input-group">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="loginPassword" placeholder="Password">
+          </div>
+          <button class="btn-primary" onclick="login()">
+            <i class="fa-solid fa-arrow-right-to-bracket"></i> Login
+          </button>
+          <p class="switch-auth">No account? <span onclick="showRegister()">Register here</span></p>
+        </div>
+
+        
+        <div id="registerForm" style="display:none">
+          <h2>Create Account</h2>
+          <p class="sub">Join us today</p>
+          <div class="input-group">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" id="regUsername" placeholder="Username">
+          </div>
+          <div class="input-group">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" id="regEmail" placeholder="Email">
+          </div>
+          <div class="input-group">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="regPassword" placeholder="Password">
+          </div>
+          <button class="btn-primary" onclick="register()">
+            <i class="fa-solid fa-user-plus"></i> Register
+          </button>
+          <p class="switch-auth">Have account? <span onclick="showLogin()">Login here</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="feedSection" style="display:none">
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="nav-logo">
+        <i class="fa-solid fa-bolt"></i>
+        <span>SocialMedia</span>
+      </div>
+      <div class="nav-right">
+        <span class="nav-username"><i class="fa-solid fa-user"></i> <span id="navUsername"></span></span>
+        <button class="btn-nav" onclick="goToProfile()"><i class="fa-solid fa-id-card"></i> Profile</button>
+        <button class="btn-nav btn-logout" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+      </div>
+    </nav>
+
+    <div class="feed-container">
+      
+      <div class="create-post">
+        <div class="create-post-top">
+          <div class="avatar-icon"><i class="fa-solid fa-user"></i></div>
+          <textarea id="postContent" placeholder="What's on your mind?"></textarea>
+        </div>
+        <div class="create-post-bottom">
+          <button class="btn-post" onclick="createPost()">
+            <i class="fa-solid fa-paper-plane"></i> Post
+          </button>
+        </div>
+      </div>
+
+      
+      <div id="postsContainer"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
